@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nishat Jahan, MPH — Public Health Informatics and Health Education</title>
+<meta name="description" content="Nishat Jahan, MPH, is a public health researcher and Senior Health Educator working on public health informatics, interpretable machine learning, and evidence-based health education for maternal and child health and communicable disease prevention.">
+<meta property="og:title" content="Nishat Jahan, MPH">
+<meta property="og:description" content="Public health informatics, interpretable machine learning, and evidence-based health education.">
+<meta property="og:image" content="https://nishatjahanmph.github.io/nishat-jahan.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.png">
+<style>
+  :root {
+    --plum: #5b1f3c; --plum-deep: #3d1228; --mauve: #b9799a; --blush: #f6ecf0;
+    --ink: #24202a; --muted: #625a66; --line: #e6dde2; --paper: #fdfbfc; --card: #ffffff;
+    --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--paper); line-height: 1.6; font-size: 17px; }
+  a { color: var(--plum); text-underline-offset: 3px; }
+  a:hover { color: var(--plum-deep); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  header.nav { position: sticky; top: 0; z-index: 10; background: rgba(253,251,252,.93); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-weight: 700; color: var(--plum-deep); text-decoration: none; font-size: 18px; white-space: nowrap; }
+  .brand img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+  nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; overflow-x: auto; }
+  nav a { text-decoration: none; color: var(--muted); font-size: 15px; white-space: nowrap; }
+  nav a:hover { color: var(--plum); }
+
+  .hero { background: linear-gradient(135deg, var(--plum-deep), var(--plum) 60%, #7b3557); color: #fff; }
+  .hero .wrap { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: center; padding-top: 72px; padding-bottom: 72px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: 13px; color: #e9c9d8; margin: 0 0 14px; }
+  h1 { font-family: var(--serif); font-size: clamp(36px, 5.2vw, 56px); line-height: 1.08; margin: 0 0 18px; font-weight: 700; }
+  .hero p.lead { font-size: 20px; color: #f3e3ea; max-width: 34em; margin: 0 0 28px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 15px; }
+  .btn.solid { background: #fff; color: var(--plum-deep); }
+  .btn.ghost { border: 1.5px solid rgba(255,255,255,.6); color: #fff; }
+  .btn:hover { transform: translateY(-1px); }
+  .portrait { justify-self: center; width: min(320px, 78vw); aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 6px solid rgba(255,255,255,.9); box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+
+  section { padding: 68px 0; }
+  section.tint { background: var(--blush); }
+  h2 { font-family: var(--serif); font-size: 32px; color: var(--plum-deep); margin: 0 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 32px; max-width: 46em; }
+  .grid { display: grid; gap: 20px; }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+  .card h3 { margin: 0 0 8px; font-size: 19px; color: var(--plum-deep); }
+  .card p { margin: 0; color: var(--muted); font-size: 16px; }
+  .step { display: inline-block; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--mauve); font-weight: 700; margin-bottom: 6px; }
+  .card code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 18px; color: var(--plum); }
+  .card a.more { display: inline-block; margin-top: 12px; font-weight: 600; font-size: 15px; }
+  .note { margin-top: 22px; padding: 14px 18px; border-left: 4px solid var(--mauve); background: #fff; border-radius: 0 10px 10px 0; color: var(--muted); font-size: 15.5px; }
+
+  ol.pubs { list-style: none; margin: 0; padding: 0; }
+  ol.pubs li { padding: 18px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 64px 1fr; gap: 16px; }
+  ol.pubs .yr { font-family: var(--serif); font-size: 20px; color: var(--mauve); font-weight: 700; }
+  ol.pubs .t { font-weight: 600; }
+  ol.pubs .j { color: var(--muted); font-size: 15.5px; }
+  .tl { border-left: 2px solid var(--line); padding-left: 22px; margin: 0; }
+  .tl div { margin-bottom: 22px; position: relative; }
+  .tl div::before { content: ""; position: absolute; left: -29px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--mauve); }
+  .tl b { display: block; }
+  .tl span { color: var(--muted); font-size: 15.5px; }
+  blockquote { margin: 0; font-family: var(--serif); font-size: 22px; line-height: 1.45; color: var(--plum-deep); }
+  footer { background: var(--plum-deep); color: #e9c9d8; padding: 36px 0; font-size: 15px; }
+  footer a { color: #fff; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+
+  @media (max-width: 820px) {
+    .hero .wrap { grid-template-columns: 1fr; text-align: left; padding-top: 48px; padding-bottom: 56px; }
+    .portrait { order: -1; justify-self: start; width: 190px; }
+    .g3, .g2 { grid-template-columns: 1fr; }
+    nav ul { gap: 16px; }
+    .brand span { display: none; }
+    section { padding: 52px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="nishat-jahan.jpg" alt=""><span>Nishat Jahan</span></a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#tools">Open tools</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#media">Media</a></li>
+        <li><a href="#background">Background</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Public health informatics · Health education</p>
+        <h1>Nishat Jahan, MPH</h1>
+        <p class="lead">I help prevention programs see whom they are missing while there is still time to act, using interpretable machine learning and evidence-based health education.</p>
+        <div class="btns">
+          <a class="btn solid" href="#tools">Open-source tools</a>
+          <a class="btn ghost" href="#publications">Publications</a>
+          <a class="btn ghost" href="https://github.com/nishatjahanmph">GitHub</a>
+        </div>
+      </div>
+      <img class="portrait" src="nishat-jahan.jpg" alt="Portrait of Nishat Jahan" width="800" height="800">
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <p class="sub">Public health researcher and Senior Health Educator, with two Master of Public Health degrees and a clinical background in physiotherapy.</p>
+      <div class="grid g2">
+        <div>
+          <p>Prevention programs usually learn whom they failed to reach only after the chance to intervene has passed: a missed prenatal or postpartum visit, a participant who quietly stops attending a health education program, a group that outreach never reached.</p>
+          <p>My research is about finding those patterns earlier and putting the answer in a form frontline staff can understand and act on. That means transparent models, performance reported for each group a program serves, and plain-language protocols and training for health educators and community health workers.</p>
+        </div>
+        <div class="card">
+          <blockquote>“Access to effective preventive healthcare should not depend on income or geographic location.”</blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="research" class="tint">
+    <div class="wrap">
+      <h2>Research focus</h2>
+      <p class="sub">Three connected lines of work, each paired with decision protocols and training for the people who deliver services.</p>
+      <div class="grid g3">
+        <div class="card">
+          <h3>Maternal and child health</h3>
+          <p>Interpretable models of participation, missed follow-up, and access barriers, so programs can see which women are falling out of prenatal and postpartum care and why.</p>
+        </div>
+        <div class="card">
+          <h3>Communicable disease prevention</h3>
+          <p>An evaluation framework that shows HIV and other prevention programs which groups they are under-reaching, in a form staff can check.</p>
+        </div>
+        <div class="card">
+          <h3>Health education effectiveness</h3>
+          <p>Predictive evaluation of engagement, completion, and attrition, with explainability and fairness assessment, to move evaluation from after-the-fact reporting toward early action.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="wrap">
+      <h2>Open tools for prevention program evaluation</h2>
+      <p class="sub">Five small, free tools under the MIT license. Each is one readable Python file with no dependencies, so it can run on a locked-down health department computer. <a href="https://github.com/nishatjahanmph/prevention-program-tools">See the overview and run the whole chain.</a></p>
+      <div class="grid g3">
+        <div class="card"><span class="step">Step 1</span><h3><code>phdd</code></h3><p>Drafts a data dictionary, checks program data against it, and writes an evaluation protocol.</p><a class="more" href="https://github.com/nishatjahanmph/phdd">Repository →</a></div>
+        <div class="card"><span class="step">Step 2</span><h3><code>reachcheck</code></h3><p>Shows which groups a prevention program is reaching at a clearly lower rate than others.</p><a class="more" href="https://github.com/nishatjahanmph/reachcheck">Repository →</a></div>
+        <div class="card"><span class="step">Step 3</span><h3><code>dropoutwatch</code></h3><p>A transparent baseline model for missed follow-up and program drop-out, reported as odds ratios staff can read.</p><a class="more" href="https://github.com/nishatjahanmph/dropoutwatch">Repository →</a></div>
+        <div class="card"><span class="step">Step 4</span><h3><code>subgroupaudit</code></h3><p>Reports whether a risk score performs equally well for each group a program serves.</p><a class="more" href="https://github.com/nishatjahanmph/subgroupaudit">Repository →</a></div>
+        <div class="card"><span class="step">Step 5</span><h3><code>plaincard</code></h3><p>Turns risk scores into plain-language outreach cards and call scripts, and checks the reading level.</p><a class="more" href="https://github.com/nishatjahanmph/plaincard">Repository →</a></div>
+      </div>
+      <p class="note"><strong>Status:</strong> version 0.1.0. The tools have been tested on synthetic data only and have not yet been used by a public health program. They are decision support for program staff and must not be used to delay, deny, or reduce anyone’s care.</p>
+    </div>
+  </section>
+
+  <section id="publications" class="tint">
+    <div class="wrap">
+      <h2>Publications</h2>
+      <p class="sub">Peer-reviewed journal articles and a conference paper. ORCID <a href="https://orcid.org/0000-0002-5262-7134">0000-0002-5262-7134</a>.</p>
+      <ol class="pubs">
+        <li><span class="yr">2026</span><div><div class="t">Predictive Analytics for Program Effectiveness: A Machine Learning Approach to Health Education Programs in the United States</div><div class="j">Jahan, N. <em>American Journal of Health and Medical Sciences</em>, 7(3), 30–56. <a href="https://doi.org/10.63125/2vw42878">doi:10.63125/2vw42878</a></div></div></li>
+        <li><span class="yr">2026</span><div><div class="t">Domain-Adaptive Transformer Framework for Robust Alzheimer’s Disease Detection Across ADNI and OASIS MRI Datasets</div><div class="j">Debnath, S., Jahan, N., Mia, M. T., &amp; Liza, I. A. <em>2026 2nd International Conference on AI and Emerging Technology for Sustainable Future (ICAISF)</em>, IEEE. <a href="https://doi.org/10.1109/ICAISF70757.2026.11767463">doi:10.1109/ICAISF70757.2026.11767463</a></div></div></li>
+        <li><span class="yr">2025</span><div><div class="t">Leveraging Machine Learning to Identify and Address Maternal Health Disparities in Underserved U.S. Communities</div><div class="j">Jahan, N. <em>American Journal of Data Science and Analytics</em>, 6(12), 125–169. <a href="https://doi.org/10.63125/c2t7r719">doi:10.63125/c2t7r719</a></div></div></li>
+        <li><span class="yr">2024</span><div><div class="t">Machine Learning Approaches for Early Prediction of High-Risk Pregnancy in Underserved U.S. Populations</div><div class="j">Jahan, N., &amp; Akther, J. <em>American Journal of Interdisciplinary Studies</em>, 5(4), 268–309. <a href="https://doi.org/10.63125/5gh5df13">doi:10.63125/5gh5df13</a></div></div></li>
+        <li><span class="yr">2023</span><div><div class="t">Communicable Disease Prevention in a Post-Pandemic Era: A Global Review of Public Health Education, Surveillance, and Community-Level Interventions</div><div class="j">Jahan, N. <em>International Journal of Scientific Interdisciplinary Research</em>, 4(4), 630–678. <a href="https://doi.org/10.63125/mnqefj36">doi:10.63125/mnqefj36</a></div></div></li>
+        <li><span class="yr">2022</span><div><div class="t">A Review of the Impact of Covid-19 on Maternal and Child Health Service Utilization in Bangladesh</div><div class="j">Jahan, N., &amp; Fatema, M. K. <em>American Journal of Scholarly Research and Innovation</em>, 1(2), 223–269. <a href="https://doi.org/10.63125/vgv5s742">doi:10.63125/vgv5s742</a></div></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="media">
+    <div class="wrap">
+      <h2>In the media</h2>
+      <div class="card">
+        <span class="step">The Daily Morning Voice · Dhaka · December 7, 2026</span>
+        <h3>In Conversation with Nishat Jahan: Using AI and Health Education to Strengthen Public Health Prevention</h3>
+        <p>An interview on how predictive analytics and community-centered interventions could help public health organizations reach underserved populations before preventable problems become serious, and on why explainability, subgroup assessment, and validation on authorized data come before any operational use.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="background" class="tint">
+    <div class="wrap">
+      <h2>Background</h2>
+      <p class="sub">Experience, education, and service.</p>
+      <div class="grid g2">
+        <div>
+          <h3>Experience and service</h3>
+          <div class="tl">
+            <div><b>Senior Health Educator</b><span>Public Health Division, New Mexico Department of Health · April 2026 – present</span></div>
+            <div><b>Grant Application Reviewer</b><span>State Fiscal Year 2027 HIV Prevention Regional Implementation Grant process, Illinois Public Health Association · 2026</span></div>
+            <div><b>Communicable Disease / Chronic Disease Intern</b><span>Illinois Public Health Association · 2025</span></div>
+            <div><b>Community Health Worker 101 Training (80 hours)</b><span>Illinois Public Health Association · 2025</span></div>
+          </div>
+        </div>
+        <div>
+          <h3>Education</h3>
+          <div class="tl">
+            <div><b>Master of Public Health</b><span>Western Illinois University, Macomb, Illinois · 2025</span></div>
+            <div><b>Master of Public Health</b><span>BRAC University, Dhaka, Bangladesh · 2022</span></div>
+            <div><b>Bachelor of Science in Physiotherapy</b><span>University of Dhaka, Bangladesh</span></div>
+          </div>
+          <h3>Registered design</h3>
+          <div class="tl">
+            <div><b>UK Registered Design No. 6553849</b><span>Co-proprietor, AI-enabled tablet computer for public health opportunity, risk, and ethics assessment · 2026</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="sub">I welcome questions from health departments, community programs, and researchers who want to examine, test, or adapt these methods.</p>
+      <div class="btns">
+        <a class="btn solid" style="background:var(--plum);color:#fff" href="https://www.linkedin.com/in/nishat-jahan-bd">LinkedIn</a>
+        <a class="btn ghost" style="border-color:var(--plum);color:var(--plum)" href="https://github.com/nishatjahanmph">GitHub</a>
+        <a class="btn ghost" style="border-color:var(--plum);color:var(--plum)" href="https://orcid.org/0000-0002-5262-7134">ORCID</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Nishat Jahan</span>
+    <span>The research and tools on this site are independent work and use no data or materials of any employer. Views are my own.</span>
+  </div>
+</footer>
+
+</body>
+</html>
